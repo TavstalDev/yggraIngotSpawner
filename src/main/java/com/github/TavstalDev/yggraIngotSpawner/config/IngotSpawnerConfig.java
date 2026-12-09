@@ -1,0 +1,101 @@
+package com.github.TavstalDev.yggraIngotSpawner.config;
+
+import com.cryptomorin.xseries.XMaterial;
+import com.github.TavstalDev.yggraIngotSpawner.IngotSpawner;
+import com.github.TavstalDev.yggraIngotSpawner.config.models.GeneralConfig;
+import com.github.TavstalDev.yggraIngotSpawner.model.Ingot;
+import com.github.TavstalDev.yggraLib.api.utils.MapUtil;
+import com.github.TavstalDev.yggraLib.bootstrap.YggraConfig;
+import com.github.TavstalDev.yggraLib.shadow.bspfsystems.yamlconfiguration.configuration.ConfigurationSection;
+import org.bukkit.Material;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.Random;
+import java.util.Set;
+
+public class IngotSpawnerConfig extends YggraConfig {
+
+    public IngotSpawnerConfig(IngotSpawner plugin) {
+        super(plugin, "config.yml", null);
+    }
+
+    public GeneralConfig general;
+    public long spawnInterval;
+    public Set<Ingot> ingots;
+
+    @Override
+    protected void loadDefaults() {
+        general = new GeneralConfig(this);
+        spawnInterval = resolveGet("ingots.spawn-interval", 300);
+
+        // Initialize ingots
+        ingots = new LinkedHashSet<>();
+
+        // Load ingot definitions from the configuration
+        ConfigurationSection ingotConfigs = this.getConfigSection("ingots.data");
+        if (ingotConfigs == null) {
+            resolveGet("ingots.data", new LinkedHashMap<String, Object>(MapUtil.of(
+                    "gold", MapUtil.of("material", "GOLD_INGOT", "weight", 70, "moneyReward", 25),
+                    "diamond", MapUtil.of("material", "DIAMOND", "weight", 20, "moneyReward", 50),
+                    "emerald", MapUtil.of("material", "EMERALD", "weight", 10, "moneyReward", 100)
+            )));
+            ingots.add(new Ingot(XMaterial.valueOf("GOLD_INGOT").get(), 70, 25));
+            ingots.add(new Ingot(XMaterial.valueOf("DIAMOND").get(), 20, 50));
+            ingots.add(new Ingot(XMaterial.valueOf("EMERALD").get(), 10, 100));
+        }
+        else {
+            for (String entry : ingotConfigs.getKeys(false)) {
+                ConfigurationSection ingotData = ingotConfigs.getConfigurationSection(entry);
+                if (ingotData == null)
+                    continue;
+                String materialName = ingotData.getString("material", "GOLD_INGOT");
+                Material material = XMaterial.valueOf(materialName).get();
+                if (material == null) {
+                    IngotSpawner.instance.logger().error("Invalid material name: " + materialName);
+                    continue;
+                }
+                int weight = ingotData.getInt("weight", 10);
+                double moneyReward = ingotData.getDouble("moneyReward", 25);
+                ingots.add(new Ingot(material, weight, moneyReward));
+            }
+        }
+    }
+
+    /**
+     * Retrieves a custom ingot by its material type.
+     *
+     * @param material The `Material` to search for.
+     * @return The corresponding `Ingot` object, or `null` if not found.
+     */
+    public @Nullable Ingot getIngotByMaterial(Material material) {
+        for (Ingot ingot : ingots) {
+            if (ingot.getMaterial() == material) {
+                return ingot;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Selects a random ingot based on their weights.
+     * <p>
+     * The weights of the ingots are used to determine the probability of selection.
+     * </p>
+     *
+     * @return A randomly selected `Ingot` object.
+     */
+    public Ingot getRandomIngot() {
+        int totalWeight = ingots.stream().mapToInt(Ingot::getWeight).sum();
+        int randomWeight = new Random().nextInt(totalWeight);
+        int currentWeight = 0;
+        for (Ingot ingot : ingots) {
+            currentWeight += ingot.getWeight();
+            if (randomWeight < currentWeight) {
+                return ingot;
+            }
+        }
+        return null; // This should never happen
+    }
+}

@@ -1,33 +1,23 @@
-package io.github.tavstaldev.ingotSpawner;
+package com.github.TavstalDev.yggraIngotSpawner.config;
 
-import io.github.tavstaldev.minecorelib.config.ConfigurationBase;
+import com.github.TavstalDev.yggraIngotSpawner.IngotSpawner;
+import com.github.TavstalDev.yggraLib.bootstrap.YggraConfig;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Manages the storage and retrieval of ingot spawn locations.
- * <p>
- * This class extends the `ConfigurationBase` to handle the configuration file
- * `locations.yml`, which stores the list of spawn locations for ingots.
- * It provides methods to load, add, remove, and save locations.
- * </p>
- */
-public class IngotLocations extends ConfigurationBase {
+public class IngotLocationsData extends YggraConfig {
 
-    /**
-     * List of ingot spawn locations.
-     */
-    public List<Location> data = new ArrayList<>();
+    public List<Location> locations = new ArrayList<>();
 
     /**
      * Constructor for the `IngotLocations` class.
      * Initializes the configuration file `locations.yml`.
      */
-    public IngotLocations() {
-        super(IngotSpawner.Instance, "locations.yml", null);
+    public IngotLocationsData() {
+        super(IngotSpawner.instance, "locations.yml", null);
     }
 
     /**
@@ -40,15 +30,18 @@ public class IngotLocations extends ConfigurationBase {
      */
     @Override
     protected void loadDefaults() {
-        if (get("locations") == null) {
+        if (!this.exists("locations")) {
             resolve("locations", new ArrayList<>());
         }
 
-        var rawData = getStringList("locations");
-        if (data == null)
-            data = new ArrayList<>(); // For some reason data can be null here, even if initialized above.
-        for (var entry : rawData) {
-            data.add(deserializeLocation(entry));
+        List<String> rawData = this.getStringList("locations");
+        if (rawData == null)
+            rawData = new ArrayList<>();
+        if (locations == null)
+            locations = new ArrayList<>();
+
+        for (String entry : rawData) {
+            locations.add(deserializeLocation(entry));
         }
     }
 
@@ -58,9 +51,9 @@ public class IngotLocations extends ConfigurationBase {
      * @param location The `Location` object to be added.
      */
     public void addLocation(Location location) {
-        if (data == null)
+        if (locations == null)
             return;
-        data.add(location);
+        locations.add(location);
         saveLocations();
     }
 
@@ -75,10 +68,10 @@ public class IngotLocations extends ConfigurationBase {
      * @return `true` if a location was removed, `false` otherwise.
      */
     public boolean removeLocation(Location location) {
-        if (data == null)
+        if (locations == null)
             return false;
 
-        var result = data.removeIf(loc -> loc.getWorld().equals(location.getWorld())
+        boolean result = locations.removeIf(loc -> loc.getWorld().equals(location.getWorld())
                 && loc.distanceSquared(location) < 4);
         saveLocations();
         return result;
@@ -91,11 +84,11 @@ public class IngotLocations extends ConfigurationBase {
      * </p>
      */
     private void saveLocations() {
-        if (data == null)
+        if (locations == null)
             return;
 
         List<String> serializedData = new ArrayList<>();
-        for (var loc : data) {
+        for (Location loc : locations) {
             serializedData.add(serializeLocation(loc));
         }
         set("locations", serializedData);
