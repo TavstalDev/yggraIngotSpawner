@@ -1,25 +1,28 @@
 plugins {
-    // Apply the Java plugin for building Java projects
     id("java")
-    // Apply the Shadow plugin for creating fat JARs
-    id("com.gradleup.shadow") version "8.3.0"
-    // Apply the Run-Paper plugin for running Paper Minecraft servers
-    id("xyz.jpenilla.run-paper") version "2.3.1"
+    id("com.gradleup.shadow") version "9.3.1"
 }
 
 // Define project properties for versions and package name
-val javaVersion: String by project
-val paperApiVersion: String by project
-val mineCoreLibVersion: String by project
-val vaultApiVersion: String by project
+val jetbrainsAnnotationsVersion = project.property("jetbrainsAnnotationsVersion") as String
+val lombokVersion = project.property("lombokVersion") as String
+val vaultApiVersion = project.property("vaultApiVersion") as String
+val yggraLibVersion = project.property("yggraLibVersion") as String
+val nbtApiVersion = project.property("nbtApiVersion") as String
+val xseriesVersion = project.property("xseriesVersion") as String
+val triumphGuiVersion = project.property("triumphGuiVersion") as String
+val adventureApiVersion = project.property("adventureApiVersion") as String
+val projectPackageName = "${project.group}.yggraIngotSpawner"
 
 // Configure Java toolchain and compatibility settings
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(javaVersion)
-        sourceCompatibility = JavaVersion.toVersion(javaVersion)
-        targetCompatibility = JavaVersion.toVersion(javaVersion)
+        languageVersion = JavaLanguageVersion.of(8)
     }
+}
+
+configurations.runtimeClasspath {
+    attributes.attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 25)
 }
 
 // Define repositories for dependency resolution
@@ -32,18 +35,39 @@ repositories {
     maven {
         url = uri("https://jitpack.io") // JitPack repository
     }
+    maven {
+        name = "sonatype"
+        url = uri("https://oss.sonatype.org/content/groups/public/") // Sonatype repository
+    }
+    maven {
+        name = "CodeMC"
+        url = uri("https://repo.codemc.io/repository/maven-public/")
+    }
 }
 
 // Define project dependencies
 dependencies {
-    // Paper API for Minecraft server development
-    compileOnly("io.papermc.paper:paper-api:${paperApiVersion}")
+    compileOnly("org.jetbrains:annotations:${jetbrainsAnnotationsVersion}")
+    compileOnly("org.projectlombok:lombok:${lombokVersion}")
+    annotationProcessor("org.projectlombok:lombok:${lombokVersion}")
+
+    compileOnly("org.spigotmc:spigot-api:1.8.8-R0.1-SNAPSHOT")
     compileOnly("com.github.MilkBowl:VaultAPI:${vaultApiVersion}") {
         exclude(group = "org.bukkit", module = "bukkit")
     }
 
-    // Custom library for core functionality
-    implementation(files("libs/MineCoreLib-${mineCoreLibVersion}.jar"))
+    compileOnly("de.tr7zw:item-nbt-api-plugin:${nbtApiVersion}")
+    compileOnly("com.github.cryptomorin:XSeries:${xseriesVersion}")
+    //compileOnly("dev.triumphteam:triumph-gui:${triumphGuiVersion}")
+    compileOnly("com.github.lidanthedev.triumph-gui:triumph-gui:${triumphGuiVersion}")
+
+    compileOnly("net.kyori:adventure-api:${adventureApiVersion}")
+    compileOnly("net.kyori:adventure-text-serializer-legacy:${adventureApiVersion}")
+    compileOnly("net.kyori:adventure-text-minimessage:${adventureApiVersion}")
+    compileOnly("net.kyori:adventure-text-serializer-plain:${adventureApiVersion}")
+    compileOnly("net.kyori:adventure-text-serializer-gson:${adventureApiVersion}")
+
+    implementation("com.github.TavstalDev:yggraLib:v$yggraLibVersion")
 }
 
 // Disable the default JAR task
@@ -57,6 +81,12 @@ tasks.shadowJar {
     manifest {
         attributes["paperweight-mappings-namespace"] = "spigot" // Add custom manifest attributes
     }
+
+    exclude("com/google/**")
+    exclude("org/jspecify/**")
+    exclude("org/slf4j/**")
+
+    relocate("com.github.TavstalDev.yggraLib", "${project.group}.yggraIngotSpawner.shadow.yggraLib")
 }
 
 // Ensure the Shadow JAR task runs during the build process
@@ -66,19 +96,6 @@ tasks.build {
 
 // Configure additional tasks
 tasks {
-    // Configure the RunServer task for running a Paper server
-    named<xyz.jpenilla.runpaper.task.RunServer>("runServer") {
-        minecraftVersion("1.21") // Specify the Minecraft version
-    }
-
-    // Configure Java compilation settings
-    withType<JavaCompile>().configureEach {
-        options.encoding = "UTF-8" // Set the file encoding
-        val javaVersionInt = javaVersion.toInt()
-        if (javaVersionInt >= 10 || JavaVersion.current().isJava10Compatible) {
-            options.release.set(javaVersionInt) // Set the release version for Java
-        }
-    }
 
     // Process resources and expand placeholders in `plugin.yml`
     processResources {
