@@ -1,41 +1,47 @@
-General:
-  NoPermission: "%prefix% &cYou do not have permission for this."
-  Error: "%prefix% &cAn error occurred."
-  IngotPickup: "%prefix% &aYou have received $%value%."
+general:
+  error:
+    no-permission: "%prefix% &cYou don't have permission for this."
+    not-enough-money: "%prefix% &cYou don't have enough money. Balance: &e$%balance%"
+    player-not-found: "%prefix% &cPlayer not found."
+  ingot:
+    pickup: "%prefix% &aYou have received $%value%."
 
-Commands:
-  ConsoleCaller: "%prefix% &cOnly players can use this command, you idiot."
-  UnknownError: "%prefix% &cSomething went wrong. Go report it!"
-  InGame: "%prefix% &cYou can't use this command while you're playing a game."
-  Common:
-    InvalidPage: "%prefix% &cThat page number is bogus."
-  Help:
-    Desc: "Shows command info."
-    Title: "&8&m        &r &bIngot&3Spawner &7Help &8&m    &r &7Page &3%current_page%&7/&3%max_page% &8&m        &r"
-    Info: |-
+commands:
+  error:
+    console-caller: "%prefix% &cOnly players can use this command."
+    unknown-error: "%prefix% &cAn unknown error occurred. Please report it!"
+    invalid-arguments: "%prefix% &cInvalid arguments."
+    invalid-page: "%prefix% &cInvalid page number."
+  help:
+    desc: "Shows command info."
+    title: "&8&m        &r &bIngot&3Spawner &7Help &8&m    &r &7Page &3%current_page%&7/&3%max_page% &8&m        &r"
+    info: |-
       &r
       &r  &c&l[]&r &8- &7Required,   &e&l<>&r &8- &7Optional
       &r
-    Line: "&r  &b/%command% %subcommand%&3%syntax% &8- &7%description%"
-    Bottom: |-
+    line: "&r  &b/%command% %subcommand%&3%syntax% &8- &7%description%"
+    bottom: |-
       &r
       &8&m                       &r %previous_btn%&3%current_page%&7/&3%max_page%%next_btn% &8&m                       &r
-    PrevBtn: "&b<< "
-    NextBtn: " &b>>"
-  Version:
-    Desc: "Shows the plugin's version."
-    Current: "%prefix% &aYou're running IngotSpawner version '&3%version%&a'."
-    UpToDate: "%prefix% &aIngotSpawner is current."
-    Outdated: "%prefix% &cIngotSpawner is old. Get the new one here: &e%link%"
-  Reload:
-    Desc: "Reloads the plugin settings and messages."
-    Done: "%prefix% &aPlugin updated. Sweet."
-  AddLocation:
-    Desc: "Adds an ingot spawner spot."
-    Done: "%prefix% &aIngot spawner spot added."
-  RemoveLocation:
-    Desc: "Removes an ingot spawner spot."
-    NotFound: "%prefix% &cNo ingot spawner here."
-    Done: "%prefix% &aIngot spawner spot removed."
+    previous-button: "&b<< "
+    next-button: " &b>>"
+  version:
+    desc: "Shows the plugin version."
+    header: "&8&m                                                "
+    current: "%prefix% &aYou're using IngotSpawner version '&3%version%&a' made by &3Tavstal&e."
+    bottom: "&8&m                                                "
+    up-to-date: "%prefix% &aThe plugin is up to date."
+    outdated: "%prefix% &aThe plugin is outdated. Download it here: &e%link%"
+  reload:
+    desc: "Reloads the plugin config and messages."
+    done: "%prefix% &aPlugin reloaded."
+  location:
+    add:
+      desc: "Adds an ingot spawner spot."
+      done: "%prefix% &aIngot spawner spot added."
+    remove:
+      desc: "Removes an ingot spawner spot."
+      not-found: "%prefix% &cNo ingot spawner here."
+      done: "%prefix% &aIngot spawner spot removed."
 
-FileVersion: 1
+file-version: 1
