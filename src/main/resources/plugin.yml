@@ -1,17 +1,17 @@
-main: io.github.tavstaldev.ingotSpawner.IngotSpawner
-version: '1.0.3'
+main: com.github.TavstalDev.yggraIngotSpawner.IngotSpawner
+version: '1.1.0'
+api-version: '1.13'
 
-name: IngotSpawner
-api-version: '1.21'
-prefix: IngotSpawner
+name: YggraIngotSpawner
+prefix: YggraIngotSpawner
 authors: [ Tavstal ]
-description: Ingot spawner for MesterMC skypvp
-website: https://tavstaldev.github.io
-softdepend: [ Vault ]
+description: A lightweight SkyPvP plugin that periodically spawns random items at set locations, rewarding players with either physical items or currency upon pickup.
+website: https://tavstal.eu/
+softdepend: [ Vault, NBTAPI ]
 
 commands:
   ingot:
-    description: IngotSpawner main command
+    description: Main command for the plugin
     usage: /<command> <subcommand>
     aliases: [ispa, ingotspawner]
     permission: ingotspawner.commands.ingot
