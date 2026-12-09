@@ -1,1 +1,1 @@
-rootProject.name = "IngotSpawner"
+rootProject.name = "yggraIngotSpawner"
