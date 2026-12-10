@@ -13,22 +13,19 @@ import org.bukkit.util.Vector;
 import java.util.List;
 
 /**
- * A task that handles the spawning of custom ingots at predefined locations.
+ * Periodic task that refreshes configured ingot spawn points.
  * <p>
- * This task is executed periodically and performs the following actions:
- * - Removes any existing items near the spawn points to prevent clutter.
- * - Spawns a new custom ingot at each spawn point with specific properties.
+ * For each configured location it clears nearby dropped items and spawns a newly tagged ingot.
  * </p>
  */
 public class SpawnTask extends YggraTask {
 
     /**
-     * The main logic of the task, executed on each run.
+     * {@inheritDoc}
      * <p>
-     * This method iterates through all predefined spawn points and:
-     * - Removes items within a 1-block radius of the spawn point.
-     * - Retrieves a random custom ingot from the configuration.
-     * - Spawns the ingot at the spawn point with no velocity, no gravity, and immediate pickup availability.
+     * Removes dropped items near each configured spawn point, then spawns a random configured ingot
+     * with no velocity and immediate pickup availability. The spawned item is marked with the
+     * {@code ingotSpawner.ingot} NBT flag so pickups can be handled by the plugin.
      * </p>
      */
     @Override

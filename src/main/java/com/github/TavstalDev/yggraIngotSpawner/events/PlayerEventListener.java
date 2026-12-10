@@ -13,12 +13,20 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerPickupItemEvent;
 
+/**
+ * Handles player interactions related to spawned ingots.
+ */
 public class PlayerEventListener implements Listener {
     private final IngotSpawner plugin;
     private final IChatService chatService;
     private final IEconomyService economyService;
     private final INbtAccessor nbtAccessor;
 
+    /**
+     * Creates and registers the listener.
+     *
+     * @param plugin the plugin instance
+     */
     public PlayerEventListener(IngotSpawner plugin) {
         this.plugin = plugin;
         chatService = plugin.getService(IChatService.class);
@@ -27,6 +35,11 @@ public class PlayerEventListener implements Listener {
         Bukkit.getPluginManager().registerEvents(this, plugin);
     }
 
+    /**
+     * Handles ingot pickups by rewarding the player and removing the spawned item.
+     *
+     * @param event the pickup event
+     */
     @EventHandler
     public void onPlayerPickupItem(PlayerPickupItemEvent event) {
         Player player = event.getPlayer();

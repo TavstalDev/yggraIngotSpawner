@@ -8,24 +8,26 @@ import org.bukkit.Location;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Stores and manages configured ingot spawn locations.
+ */
 public class IngotLocationsData extends YggraConfig {
 
+    /** In-memory list of configured spawn locations. */
     public List<Location> locations = new ArrayList<>();
 
     /**
-     * Constructor for the `IngotLocations` class.
-     * Initializes the configuration file `locations.yml`.
+     * Creates the locations configuration backed by {@code locations.yml}.
      */
     public IngotLocationsData() {
         super(IngotSpawner.instance, "locations.yml", null);
     }
 
     /**
-     * Loads default values for the configuration if none exist.
+     * {@inheritDoc}
      * <p>
-     * If the `locations` key is not present in the configuration, it initializes
-     * it with an empty list. Then, it deserializes the stored locations and adds
-     * them to the `data` list.
+     * Ensures the {@code locations} entry exists and populates the in-memory {@link #locations} list
+     * from the stored serialized values.
      * </p>
      */
     @Override

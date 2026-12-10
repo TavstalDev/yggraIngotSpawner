@@ -17,26 +17,41 @@ import com.github.TavstalDev.yggraLib.bukkit.utils.VersionUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.PluginManager;
 
+/**
+ * Main plugin entry point for yggraIngotSpawner.
+ */
 public final class IngotSpawner extends YggraPlugin<IngotSpawnerConfig> {
 
+    /** Singleton plugin instance. */
     public static IngotSpawner instance;
-    public final static PluginManager pluginManager = Bukkit.getPluginManager();
+    /** Shared Bukkit plugin manager reference. */
+    public static final PluginManager pluginManager = Bukkit.getPluginManager();
     private IngotLocationsData locationsData;
     private ITask spawnTask;
 
+    /** {@inheritDoc} */
     @Override
     public String downloadUrl() {
         return "https://api.github.com/repos/TavstalDev/yggraIngotSpawner/releases/latest";
     }
 
+    /**
+     * Gets the loaded spawn location data.
+     *
+     * @return the configured spawn locations
+     */
     public static IngotLocationsData getLocations() {
         return instance.locationsData;
     }
 
+    /**
+     * Creates the plugin instance with the configured resource identifier.
+     */
     public IngotSpawner() {
         super(27763);
     }
 
+    /** {@inheritDoc} */
     @Override
     public boolean onPrePluginEnable() {
         instance = this;
@@ -55,6 +70,7 @@ public final class IngotSpawner extends YggraPlugin<IngotSpawnerConfig> {
         return true;
     }
 
+    /** {@inheritDoc} */
     @Override
     public void onPluginEnable() {
         _logger.info("Loading...");
@@ -123,9 +139,9 @@ public final class IngotSpawner extends YggraPlugin<IngotSpawnerConfig> {
     }
 
     /**
-     * Called when the plugin is disabled.
+     * {@inheritDoc}
      * <p>
-     * This method performs cleanup tasks and logs the plugin's unloading.
+     * Cancels the running spawn task if present.
      * </p>
      */
     @Override
@@ -133,11 +149,12 @@ public final class IngotSpawner extends YggraPlugin<IngotSpawnerConfig> {
         if (spawnTask != null && !spawnTask.isCancelled())
             spawnTask.cancel();
     }
+
     /**
-     * Reloads the plugin's configuration, localizations, and tasks.
+     * Reloads the plugin by restarting its lifecycle.
      * <p>
-     * This method cancels the current spawn task, reloads the configuration and localizations,
-     * and schedules a new spawn task.
+     * On Paper/Folia this performs an in-place reload cycle; on other platforms it disables and
+     * re-enables the plugin through the plugin manager.
      * </p>
      */
     public void reload() {

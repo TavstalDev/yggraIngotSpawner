@@ -18,10 +18,19 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Handles the {@code /ingot} command and its subcommands.
+ */
 public class CommandIngot extends CommandBase {
     private final IngotSpawner plugin;
     private final IChatService chat;
 
+    /**
+     * Creates and registers the ingot command.
+     *
+     * @param plugin the plugin instance
+     * @throws IllegalAccessException if command registration fails in the base class
+     */
     public CommandIngot(IngotSpawner plugin) throws IllegalAccessException {
         super(plugin, "ingot", "ingotspawner.commands.ingot", new ArrayList<SubCommand>() {
             {
@@ -57,6 +66,7 @@ public class CommandIngot extends CommandBase {
         this.chat = plugin.getService(IChatService.class);
     }
 
+    /** {@inheritDoc} */
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label,
                              String @NotNull [] args) {
@@ -162,6 +172,7 @@ public class CommandIngot extends CommandBase {
         return true;
     }
 
+    /** {@inheritDoc} */
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
         switch (args.length){

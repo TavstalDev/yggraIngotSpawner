@@ -15,16 +15,34 @@ import java.util.LinkedHashSet;
 import java.util.Random;
 import java.util.Set;
 
+/**
+ * Main plugin configuration for ingot spawning.
+ */
 public class IngotSpawnerConfig extends YggraConfig {
 
+    /**
+     * Creates the plugin configuration backed by {@code config.yml}.
+     *
+     * @param plugin the plugin instance
+     */
     public IngotSpawnerConfig(IngotSpawner plugin) {
         super(plugin, "config.yml", null);
     }
 
+    /** General plugin settings. */
     public GeneralConfig general;
+    /** Spawn interval in seconds. */
     public long spawnInterval;
+    /** Configured ingot definitions available for spawning. */
     public Set<Ingot> ingots;
 
+    /**
+     * {@inheritDoc}
+     * <p>
+     * Loads general settings and ingot definitions from the configuration, falling back to defaults
+     * when no ingot data is present.
+     * </p>
+     */
     @Override
     protected void loadDefaults() {
         general = new GeneralConfig(this);
@@ -79,12 +97,12 @@ public class IngotSpawnerConfig extends YggraConfig {
     }
 
     /**
-     * Selects a random ingot based on their weights.
+     * Selects a random ingot based on configured weights.
      * <p>
      * The weights of the ingots are used to determine the probability of selection.
      * </p>
      *
-     * @return A randomly selected `Ingot` object.
+     * @return a randomly selected {@link Ingot}, or {@code null} if no ingot can be selected
      */
     public Ingot getRandomIngot() {
         int totalWeight = ingots.stream().mapToInt(Ingot::getWeight).sum();

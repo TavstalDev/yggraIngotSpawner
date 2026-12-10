@@ -8,10 +8,21 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.RegisteredServiceProvider;
 import org.jetbrains.annotations.NotNull;
 
+/**
+ * Vault-backed implementation of {@link IEconomyService}.
+ */
 public class VaultEconomyService implements IEconomyService {
     private final Economy economy;
 
-    public VaultEconomyService (IngotSpawner plugin) {
+    /**
+     * Creates the economy service and resolves the Vault economy provider.
+     * <p>
+     * If no provider is available, the service is marked unavailable and the plugin is disabled.
+     * </p>
+     *
+     * @param plugin the plugin instance used for logging and lifecycle control
+     */
+    public VaultEconomyService(IngotSpawner plugin) {
         YggraLogger logger = plugin.logger().withModule(this.getClass());
         logger.debug("Setting up economy...");
         RegisteredServiceProvider<Economy> economyProvider = Bukkit.getServer().getServicesManager().getRegistration(Economy.class);
