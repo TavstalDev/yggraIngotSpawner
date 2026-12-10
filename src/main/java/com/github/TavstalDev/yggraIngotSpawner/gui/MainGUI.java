@@ -21,13 +21,26 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
 
+/**
+ * Main GUI that lists configured ingot spawn locations and lets administrators
+ * teleport to or remove them.
+ */
 public class MainGUI extends GuiBase {
     private final ITranslationService translator;
     private final IItemStackAccessor itemStackAccessor;
     private final IGuiService gui;
+    /** GUI identifier used when registering/opening this menu. */
     public final static String ID = "main";
     private static final HashMap<UUID, Integer> playerPages = new HashMap<>();
 
+    /**
+     * Creates the main ingot locations GUI.
+     *
+     * @param plugin            the plugin instance
+     * @param translator        translation service used for localized GUI text
+     * @param itemStackAccessor item stack accessor used to modify GUI item meta
+     * @param guiService        GUI service used to open/refresh/close menus
+     */
     public MainGUI(IngotSpawner plugin, ITranslationService translator, IItemStackAccessor itemStackAccessor, IGuiService guiService) {
         super(ID, plugin, "main.yml",
                 "gui.main.title",
@@ -64,6 +77,16 @@ public class MainGUI extends GuiBase {
         this.gui = guiService;
     }
 
+    /**
+     * Refreshes the GUI contents for the given player.
+     * <p>
+     * Updates the current page indicator and renders configured ingot spawn locations in the
+     * available item slots. Left-click teleports the player to a location; right-click removes it.
+     * </p>
+     *
+     * @param player the player viewing the GUI
+     * @param menu   the menu instance to update
+     */
     @Override
     public void refresh(@NotNull Player player, @NotNull BaseGui menu) {
         UUID playerId = player.getUniqueId();
@@ -126,6 +149,13 @@ public class MainGUI extends GuiBase {
         menu.open(player);
     }
 
+    /**
+     * Handles GUI button actions.
+     *
+     * @param player the player who clicked
+     * @param action the configured button action identifier
+     * @param event  the inventory click event
+     */
     @Override
     public void executeCommand(Player player, String action, InventoryClickEvent event) {
         UUID playerId = player.getUniqueId();
@@ -165,6 +195,12 @@ public class MainGUI extends GuiBase {
         }
     }
 
+    /**
+     * Initializes GUI state when the menu is opened.
+     *
+     * @param player the player opening the GUI
+     * @param args   optional open arguments (unused)
+     */
     @Override
     public void onOpen(@NotNull Player player, Object... args) {
         BaseGui menu = gui.getMenu(player, ID);
@@ -175,6 +211,11 @@ public class MainGUI extends GuiBase {
         refresh(player, menu);
     }
 
+    /**
+     * Cleans up per-player GUI state when the menu is closed.
+     *
+     * @param player the player closing the GUI
+     */
     @Override
     public void onClose(@NotNull Player player) {
         playerPages.remove(player.getUniqueId());

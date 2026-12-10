@@ -32,6 +32,7 @@ public class IngotSpawnerConfig extends YggraConfig {
 
     /** General plugin settings. */
     public GeneralConfig general;
+    /** Redis cache settings. */
     public RedisConfig redis;
     /** Spawn interval in seconds. */
     public long spawnInterval;

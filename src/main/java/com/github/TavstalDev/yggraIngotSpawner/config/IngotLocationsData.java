@@ -62,12 +62,12 @@ public class IngotLocationsData extends YggraConfig {
     /**
      * Removes a location from the list of spawn locations if it matches the given location.
      * <p>
-     * A location is considered a match if it is in the same world and within a
-     * 2-block radius (distance squared less than 4).
+     * A location is considered a match if it is the same location object/value, or if it is in the
+     * same world and within 1 block (distance squared less than {@code 1}).
      * </p>
      *
-     * @param location The `Location` object to be removed.
-     * @return `true` if a location was removed, `false` otherwise.
+     * @param location the location to remove
+     * @return {@code true} if a location was removed, {@code false} otherwise
      */
     public boolean removeLocation(Location location) {
         if (locations == null)
