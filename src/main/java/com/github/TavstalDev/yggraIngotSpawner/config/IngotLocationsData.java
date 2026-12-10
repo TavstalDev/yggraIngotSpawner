@@ -73,8 +73,8 @@ public class IngotLocationsData extends YggraConfig {
         if (locations == null)
             return false;
 
-        boolean result = locations.removeIf(loc -> loc.getWorld().equals(location.getWorld())
-                && loc.distanceSquared(location) < 4);
+        boolean result = locations.removeIf(loc -> loc.equals(location) || loc.getWorld().equals(location.getWorld())
+                && loc.distanceSquared(location) < 1);
         saveLocations();
         return result;
     }

@@ -3,17 +3,26 @@ package com.github.TavstalDev.yggraIngotSpawner;
 import com.github.TavstalDev.yggraIngotSpawner.commands.CommandIngot;
 import com.github.TavstalDev.yggraIngotSpawner.config.IngotLocationsData;
 import com.github.TavstalDev.yggraIngotSpawner.config.IngotSpawnerConfig;
+import com.github.TavstalDev.yggraIngotSpawner.config.models.RedisConfig;
 import com.github.TavstalDev.yggraIngotSpawner.events.PlayerEventListener;
+import com.github.TavstalDev.yggraIngotSpawner.gui.MainGUI;
 import com.github.TavstalDev.yggraIngotSpawner.services.economy.IEconomyService;
 import com.github.TavstalDev.yggraIngotSpawner.services.economy.VaultEconomyService;
 import com.github.TavstalDev.yggraIngotSpawner.services.nbt.NbtAccessor;
 import com.github.TavstalDev.yggraIngotSpawner.task.SpawnTask;
+import com.github.TavstalDev.yggraLib.api.cache.ICache;
+import com.github.TavstalDev.yggraLib.api.cache.impl.MemoryCache;
+import com.github.TavstalDev.yggraLib.api.cache.impl.RedisCache;
 import com.github.TavstalDev.yggraLib.api.localization.ITranslationService;
 import com.github.TavstalDev.yggraLib.api.scheduler.IScheduler;
 import com.github.TavstalDev.yggraLib.api.scheduler.ITask;
 import com.github.TavstalDev.yggraLib.bootstrap.YggraPlugin;
+import com.github.TavstalDev.yggraLib.bukkit.gui.GuiService;
+import com.github.TavstalDev.yggraLib.bukkit.gui.IGuiService;
+import com.github.TavstalDev.yggraLib.bukkit.items.IItemStackAccessor;
 import com.github.TavstalDev.yggraLib.bukkit.items.INbtAccessor;
 import com.github.TavstalDev.yggraLib.bukkit.utils.VersionUtils;
+import lombok.Getter;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.PluginManager;
 
@@ -26,6 +35,7 @@ public final class IngotSpawner extends YggraPlugin<IngotSpawnerConfig> {
     public static IngotSpawner instance;
     /** Shared Bukkit plugin manager reference. */
     public static final PluginManager pluginManager = Bukkit.getPluginManager();
+    @Getter
     private IngotLocationsData locationsData;
     private ITask spawnTask;
 
@@ -33,15 +43,6 @@ public final class IngotSpawner extends YggraPlugin<IngotSpawnerConfig> {
     @Override
     public String downloadUrl() {
         return "https://api.github.com/repos/TavstalDev/yggraIngotSpawner/releases/latest";
-    }
-
-    /**
-     * Gets the loaded spawn location data.
-     *
-     * @return the configured spawn locations
-     */
-    public static IngotLocationsData getLocations() {
-        return instance.locationsData;
     }
 
     /**
@@ -94,6 +95,29 @@ public final class IngotSpawner extends YggraPlugin<IngotSpawnerConfig> {
         if (!economyService.enabled())
             return;
 
+        // Setup cache
+        ICache cacheService;
+        RedisConfig redis = config().redis;
+        if (redis.isEnabled()) {
+            cacheService = new RedisCache(
+                    redis.getHost(),
+                    redis.getPort(),
+                    redis.getUsername(),
+                    redis.getPassword()
+            );
+        } else {
+            cacheService = new MemoryCache(logger().withModule(MemoryCache.class));
+        }
+        _serviceCollection.put(ICache.class, cacheService);
+
+        // Setup GUI
+        _logger.debug("Initializing gui...");
+        IScheduler scheduler = getService(IScheduler.class);
+        IItemStackAccessor itemStackAccessor = getService(IItemStackAccessor.class);
+        IGuiService guiService = new GuiService(this, cacheService);
+        _serviceCollection.put(IGuiService.class, guiService);
+        guiService.register(new MainGUI(this, translator, itemStackAccessor, guiService));
+
         // Register event listeners.
         new PlayerEventListener(this);
 
@@ -107,7 +131,6 @@ public final class IngotSpawner extends YggraPlugin<IngotSpawnerConfig> {
         }
 
         // Register tasks
-        IScheduler scheduler = getService(IScheduler.class);
         if (scheduler == null) {
             _logger.error("Failed to get scheduler service.");
             pluginManager.disablePlugin(this);

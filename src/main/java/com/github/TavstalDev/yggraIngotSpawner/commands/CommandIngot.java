@@ -2,10 +2,12 @@ package com.github.TavstalDev.yggraIngotSpawner.commands;
 
 import com.github.TavstalDev.yggraIngotSpawner.IngotSpawner;
 import com.github.TavstalDev.yggraIngotSpawner.config.IngotLocationsData;
+import com.github.TavstalDev.yggraIngotSpawner.gui.MainGUI;
 import com.github.TavstalDev.yggraLib.api.utils.ListUtil;
 import com.github.TavstalDev.yggraLib.api.utils.MapUtil;
 import com.github.TavstalDev.yggraLib.bukkit.commands.CommandBase;
 import com.github.TavstalDev.yggraLib.bukkit.commands.SubCommand;
+import com.github.TavstalDev.yggraLib.bukkit.gui.IGuiService;
 import com.github.TavstalDev.yggraLib.bukkit.services.IChatService;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
@@ -24,6 +26,7 @@ import java.util.Map;
 public class CommandIngot extends CommandBase {
     private final IngotSpawner plugin;
     private final IChatService chat;
+    private final IGuiService guiService;
 
     /**
      * Creates and registers the ingot command.
@@ -54,6 +57,11 @@ public class CommandIngot extends CommandBase {
                         "syntax", "",
                         "description", "commands.location.add.desc"
                 )));
+                // GUI
+                add(new SubCommand("gui", "ingotspawner.commands.ingot.remove", MapUtil.of(
+                        "syntax", "",
+                        "description", "commands.location.gui.desc"
+                )));
                 // REMOVE LOCATION
                 add(new SubCommand("remove", "ingotspawner.commands.ingot.remove", MapUtil.of(
                         "syntax", "",
@@ -64,6 +72,7 @@ public class CommandIngot extends CommandBase {
 
         this.plugin = plugin;
         this.chat = plugin.getService(IChatService.class);
+        this.guiService = plugin.getService(IGuiService.class);
     }
 
     /** {@inheritDoc} */
@@ -139,8 +148,18 @@ public class CommandIngot extends CommandBase {
                         return true;
                     }
 
-                    IngotSpawner.getLocations().addLocation(player.getLocation());
+                    plugin.getLocationsData().addLocation(player.getLocation());
                     chat.sendLocalizedMsg(player, "commands.location.add.done");
+                    return true;
+                }
+                case "gui": {
+                    // Check if the player has permission to use the gui command
+                    if (!player.hasPermission("ingotspawner.commands.ingot.remove")) {
+                        chat.sendLocalizedMsg(player, "general.error.no-permission");
+                        return true;
+                    }
+
+                    guiService.open(player, MainGUI.ID);
                     return true;
                 }
                 case "remove": {
@@ -150,7 +169,7 @@ public class CommandIngot extends CommandBase {
                         return true;
                     }
 
-                    IngotLocationsData locationsData = IngotSpawner.getLocations();
+                    IngotLocationsData locationsData = plugin.getLocationsData();
                     boolean removed = locationsData.removeLocation(player.getLocation());
                     if (removed) {
                         locationsData.set("locations", locationsData.locations);
@@ -178,7 +197,7 @@ public class CommandIngot extends CommandBase {
         switch (args.length){
             case 0:
             case 1: {
-                return ListUtil.of("help", "version", "reload", "add", "remove");
+                return ListUtil.of("help", "version", "reload", "add", "gui", "remove");
             }
             default: {
                 return ListUtil.of();

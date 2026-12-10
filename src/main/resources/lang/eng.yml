@@ -39,9 +39,25 @@ commands:
     add:
       desc: "Adds an ingot spawner spot."
       done: "%prefix% &aIngot spawner spot added."
+    gui:
+      desc: "Opens a GUI containing the existing ingot locations."
     remove:
       desc: "Removes an ingot spawner spot."
       not-found: "%prefix% &cNo ingot spawner here."
       done: "%prefix% &aIngot spawner spot removed."
+
+gui:
+  common:
+    close: "&cClose"
+    back: "&cBack"
+    previous-page: "&7Previous Page"
+    current-page: "&7Page: &f%page%"
+    next-page: "&7Next Page"
+    cancel: "&cCancel"
+    confirm: "&aConfirm"
+  main:
+    title: "&8Spawn Locations"
+    left-click: "&8» &eLeft-click to teleport to it."
+    right-click: "&8» &eRight-click to remove it."
 
 file-version: 1

@@ -31,7 +31,7 @@ public class SpawnTask extends YggraTask {
     @Override
     public void run() {
         // Retrieve the list of spawn points from the plugin's configuration
-        List<Location> spawnPoints = IngotSpawner.getLocations().locations;
+        List<Location> spawnPoints = IngotSpawner.instance.getLocationsData().locations;
         INbtAccessor nbtAccessor = IngotSpawner.instance.getService(INbtAccessor.class);
         if (nbtAccessor == null)
             return;

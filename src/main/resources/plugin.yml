@@ -20,20 +20,24 @@ commands:
       help:
         description: Shows command info.
         usage: /<command> help [page]
-        permission: ingotspawner.commands.help
+        permission: ingotspawner.commands.ingot
       version:
         description: Shows the plugin's version.
         usage: /<command> version
-        permission: ingotspawner.commands.version
+        permission: ingotspawner.commands.ingot
       reload:
         description: Reloads the plugin settings and messages.
         usage: /<command> reload
-        permission: ingotspawner.commands.reload
+        permission: ingotspawner.commands.ingot.reload
       add:
         description: Adds an ingot spawner spot.
-        usage: /<command> addlocation
-        permission: ingotspawner.commands.addlocation
+        usage: /<command> add
+        permission: ingotspawner.commands.ingot.add
+      gui:
+        description: Opens a GUI containing the existing ingot locations.
+        usage: /<command> gui
+        permission: ingotspawner.commands.ingot.remove
       remove:
         description: Removes an ingot spawner spot.
-        usage: /<command> removelocation
-        permission: ingotspawner.commands.removelocation
+        usage: /<command> remove
+        permission: ingotspawner.commands.ingot.remove

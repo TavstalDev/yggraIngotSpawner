@@ -3,6 +3,7 @@ package com.github.TavstalDev.yggraIngotSpawner.config;
 import com.cryptomorin.xseries.XMaterial;
 import com.github.TavstalDev.yggraIngotSpawner.IngotSpawner;
 import com.github.TavstalDev.yggraIngotSpawner.config.models.GeneralConfig;
+import com.github.TavstalDev.yggraIngotSpawner.config.models.RedisConfig;
 import com.github.TavstalDev.yggraIngotSpawner.model.Ingot;
 import com.github.TavstalDev.yggraLib.api.utils.MapUtil;
 import com.github.TavstalDev.yggraLib.bootstrap.YggraConfig;
@@ -31,6 +32,7 @@ public class IngotSpawnerConfig extends YggraConfig {
 
     /** General plugin settings. */
     public GeneralConfig general;
+    public RedisConfig redis;
     /** Spawn interval in seconds. */
     public long spawnInterval;
     /** Configured ingot definitions available for spawning. */
@@ -46,6 +48,7 @@ public class IngotSpawnerConfig extends YggraConfig {
     @Override
     protected void loadDefaults() {
         general = new GeneralConfig(this);
+        redis = new RedisConfig(this);
         spawnInterval = resolveGet("ingots.spawn-interval", 300);
 
         // Initialize ingots
