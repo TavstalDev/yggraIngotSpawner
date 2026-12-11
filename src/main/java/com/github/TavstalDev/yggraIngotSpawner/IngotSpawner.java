@@ -171,6 +171,7 @@ public final class IngotSpawner extends YggraPlugin<IngotSpawnerConfig> {
     public void onPluginDisable() {
         if (spawnTask != null && !spawnTask.isCancelled())
             spawnTask.cancel();
+        _logger.info("Successfully unloaded.");
     }
 
     /**
