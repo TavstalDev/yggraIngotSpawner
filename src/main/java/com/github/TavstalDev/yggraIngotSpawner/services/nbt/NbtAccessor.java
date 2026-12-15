@@ -7,6 +7,7 @@ import de.tr7zw.nbtapi.iface.ReadableNBT;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
+import java.io.Serializable;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -119,7 +120,7 @@ public class NbtAccessor implements INbtAccessor {
         NBT.get(itemStack, nbt -> {
             for (String key : nbt.getKeys()) {
                 Object value = extractValue(nbt, key);
-                if (value != null) {
+                if (value instanceof Serializable) {
                     result.put(key, value);
                 }
             }
