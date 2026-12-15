@@ -1,0 +1,63 @@
+general:
+  error:
+    no-permission: "%prefix% &cNincs jogosultságod ehhez."
+    not-enough-money: "%prefix% &cNincs elég pénzed. Egyenleg: &e$%balance%"
+    player-not-found: "%prefix% &cA játékos nem található."
+  ingot:
+    pickup: "%prefix% &aKaptál &e$%value%&a összeget."
+
+commands:
+  error:
+    console-caller: "%prefix% &cEzt a parancsot csak játékos használhatja."
+    unknown-error: "%prefix% &cIsmeretlen hiba történt. Kérlek, jelentsd!"
+    invalid-arguments: "%prefix% &cÉrvénytelen argumentumok."
+    invalid-page: "%prefix% &cÉrvénytelen oldalszám."
+  help:
+    desc: "Információkat jelenít meg a parancsokról."
+    title: "&8&m        &r &bIngot&3Spawner &7Súgó &8&m    &r &7Oldal &3%current_page%&7/&3%max_page% &8&m        &r"
+    info: |-
+      &r
+      &r  &c&l[]&r &8- &7Kötelező,   &e&l<>&r &8- &7Opcionális
+      &r
+    line: "&r  &b/%command% %subcommand%&3%syntax% &8- &7%description%"
+    bottom: |-
+      &r
+      &8&m                       &r %previous_btn%&3%current_page%&7/&3%max_page%%next_btn% &8&m                       &r
+    previous-button: "&b<< "
+    next-button: " &b>>"
+  version:
+    desc: "Megjeleníti a plugin verzióját."
+    header: "&8&m                                                "
+    current: "%prefix% &aAz IngotSpawner '&3%version%&a' verzióját használod, készítette: &3Tavstal&e."
+    bottom: "&8&m                                                "
+    up-to-date: "%prefix% &aA plugin naprakész."
+    outdated: "%prefix% &aA plugin elavult. Innen töltsd le: &e%link%"
+  reload:
+    desc: "Újratölti a plugin konfigurációját és az üzeneteket."
+    done: "%prefix% &aA plugin újratöltve."
+  location:
+    add:
+      desc: "Hozzáad egy érmespawner-pontot."
+      done: "%prefix% &aÉrmespawner-pont hozzáadva."
+    gui:
+      desc: "Megnyitja a meglévő érmespawner-pontokat tartalmazó GUI-t."
+    remove:
+      desc: "Eltávolít egy érmespawner-pontot."
+      not-found: "%prefix% &cItt nincs érmespawner."
+      done: "%prefix% &aÉrmespawner-pont eltávolítva."
+
+gui:
+  common:
+    close: "&cBezárás"
+    back: "&cVissza"
+    previous-page: "&7Előző oldal"
+    current-page: "&7Oldal: &f%page%"
+    next-page: "&7Következő oldal"
+    cancel: "&cMégse"
+    confirm: "&aMegerősítés"
+  main:
+    title: "&8Spawner-pontok"
+    left-click: "&8» &eBal kattintás a teleportáláshoz."
+    right-click: "&8» &eJobb kattintás az eltávolításhoz."
+
+file-version: 1
