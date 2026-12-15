@@ -26,10 +26,24 @@ public class RedisConfig {
      */
     public RedisConfig(YggraConfig parent) {
         enabled = parent.resolveGet("redis.enable", false);
+        parent.resolveComments("redis.enable",
+                "Whether Redis caching is enabled for multi-server setups.");
+
         host = parent.resolveGet("redis.host", "localhost");
+        parent.resolveComments("redis.host",
+                "Redis server host.");
+
         port = parent.resolveGet("redis.port", 6379);
+        parent.resolveComments("redis.port",
+                "Redis server port.");
+
         username = parent.resolveGet("redis.username", "root");
+        parent.resolveComments("redis.username",
+                "Redis username (if required by the server/setup).");
+
         password = parent.resolveGet("redis.password", "ascent");
+        parent.resolveComments("redis.password",
+                "Redis password (if required by the server/setup).");
     }
 
     /**

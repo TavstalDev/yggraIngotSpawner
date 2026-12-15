@@ -51,6 +51,8 @@ public class IngotSpawnerConfig extends YggraConfig {
         general = new GeneralConfig(this);
         redis = new RedisConfig(this);
         spawnInterval = resolveGet("ingots.spawn-interval", 300);
+        resolveComments("ingots.spawn-interval",
+                "Interval between ingot spawns, in seconds.");
 
         // Initialize ingots
         ingots = new LinkedHashSet<>();
@@ -83,6 +85,11 @@ public class IngotSpawnerConfig extends YggraConfig {
                 ingots.add(new Ingot(material, weight, moneyReward));
             }
         }
+
+        resolveComments("ingots.data",
+                "Ingot definitions used for spawning.",
+                "Each entry has a material, a spawn weight and a money reward.",
+                "A money reward of 0 or less keeps the physical item.");
     }
 
     /**
