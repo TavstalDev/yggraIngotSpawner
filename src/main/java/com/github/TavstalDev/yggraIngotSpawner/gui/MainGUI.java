@@ -114,13 +114,14 @@ public class MainGUI extends GuiBase {
         List<Location> locations = IngotSpawner.instance.getLocationsData().locations;
         for (int i = 0; i < dynamicSlots.size(); i++) {
             int slot = dynamicSlots.get(i);
+            int index = i + (currentPage - 1) * dynamicSlots.size();
 
-            if (i >= locations.size()) {
+            if (index >= locations.size()) {
                 menu.removeItem(slot);
                 continue;
             }
 
-            Location location = locations.get(i);
+            Location location = locations.get(index);
             if (location == null) {
                 logger.warn("Failed to get location.");
                 continue;
@@ -146,7 +147,7 @@ public class MainGUI extends GuiBase {
                 player.teleport(location);
             }));
         }
-        menu.open(player);
+        menu.update();
     }
 
     /**
