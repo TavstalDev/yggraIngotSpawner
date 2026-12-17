@@ -1,10 +1,12 @@
 # IngotSpawner
 
-![Release (latest by date)](https://img.shields.io/github/v/release/TavstalDev/yggraIngotSpawner?style=plastic-square)
-![Workflow Status](https://img.shields.io/github/actions/workflow/status/TavstalDev/yggraIngotSpawner/release.yml?branch=stable&label=build&style=plastic-square)
-![License](https://img.shields.io/github/license/TavstalDev/yggraIngotSpawner)
+![Workflow](https://img.shields.io/github/actions/workflow/status/TavstalDev/yggraIngotSpawner/release.yml?branch=stable&label=build&style=plastic-square)
+![CodeFactor](https://www.codefactor.io/repository/github/TavstalDev/yggraIngotSpawner/badge)
+![Release](https://img.shields.io/github/v/release/TavstalDev/yggraIngotSpawner?style=plastic-square)
 ![Downloads](https://img.shields.io/github/downloads/TavstalDev/yggraIngotSpawner/total?style=plastic-square)
 ![Issues](https://img.shields.io/github/issues/TavstalDev/yggraIngotSpawner?style=plastic-square)
+![Code Size](https://img.shields.io/github/languages/code-size/TavstalDev/yggraIngotSpawner)
+![License](https://img.shields.io/github/license/TavstalDev/yggraIngotSpawner)
 
 ## Description
 A lightweight SkyPvP plugin that periodically spawns random items at set locations, rewarding players with either physical items or currency upon pickup.
